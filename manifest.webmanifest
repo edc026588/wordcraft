@@ -1,0 +1,13 @@
+{
+  "name": "Wordcraft — Your TOEIC Companion",
+  "short_name": "Wordcraft",
+  "description": "Study TOEIC vocabulary with Chinese and English meanings.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f1",
+  "theme_color": "#f4f6f1",
+  "icons": [
+    { "src": "./icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
