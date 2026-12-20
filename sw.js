@@ -1,4 +1,4 @@
-const CACHE='wordcraft-offline-v20';
+const CACHE='wordcraft-offline-v21';
 const FILES=['./','./index.html','./styles.css','./app.js','./dictionary.json','./logo.png','./icon.png','./manifest.webmanifest','./fonts/dm-sans-latin.woff2','./fonts/dm-sans-latin-ext.woff2','./fonts/dm-serif-display-latin.woff2','./fonts/dm-serif-display-latin-ext.woff2'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));

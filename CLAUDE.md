@@ -10,14 +10,14 @@ https://wordcraft-toeic-companion.edc026588.chatgpt.site/ (that copy cannot be e
 ## Run locally
 `fetch('./dictionary.json')` does not work from file://, so serve the folder:
     python3 -m http.server 8000   # then open http://localhost:8000
-After changing cached files, bump `CACHE` in sw.js (currently `wordcraft-offline-v20`) or the service worker will keep serving old copies.
+After changing cached files, bump `CACHE` in sw.js (currently `wordcraft-offline-v21`) or the service worker will keep serving old copies.
 
 ## Files
 - index.html — shell; loads styles.css and app.js (defer)
 - app.js — whole app in one IIFE, no build step, no dependencies. State object -> render() rebuilds #app via template strings; event delegation via data-action attributes.
   Sections: study, saved, history, library, progress, settings.
 - styles.css — DM Sans / DM Serif Display, green palette (--green #194e40, --gold #c58d57); breakpoints at 799px (mobile bottom nav), tablet rules at 700–1366px.
-- dictionary.json — array of words (≈15.8 MB, do not read it whole; use python/jq to inspect).
+- dictionary.json — array of words, one word per line (≈15.8 MB, do not read it whole; use python/jq, or grep for a term).
 - tools/ — dictionary rebuild from TOEIC_Dictionary.docx (one 3-column table: Term | Definition & Meaning | Example):
     unzip the docx, then `python3 -I tools/docx_rows.py word/document.xml rows.jsonl`
     and `python3 -I tools/docx_to_dictionary.py rows.jsonl dictionary.json new.json` (reuses ids of unchanged terms so progress survives).

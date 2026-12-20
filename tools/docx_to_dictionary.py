@@ -112,7 +112,14 @@ for idx, row in enumerate(rows[1:], 1):  # row 0 is the header
     seen_ids.add(wid)
     words.append({'id': wid, 'term': term, 'pronunciation': raw_pron, 'senses': senses})
 
-json.dump(words, open(out_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+def write_dictionary(words, path):
+    # One word per line so git diffs of a rebuild show exactly which entries changed.
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write('[\n')
+        f.write(',\n'.join(json.dumps(w, ensure_ascii=False, separators=(',', ':')) for w in words))
+        f.write('\n]\n')
+
+write_dictionary(words, out_path)
 print(f'words={len(words)} senses={sum(len(w["senses"]) for w in words)} reused_ids={reused} errors={len(errors)}')
 for e in errors[:40]:
     print('  ', e)
